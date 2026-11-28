@@ -1,5 +1,14 @@
 # CMCP execution journal
 
+## 2026-11-28 — Canonical reconciliation checkpoint
+
+- Windows inventory: original Host-compatible env/locating-l2 c5d5c98e8cf8d2d0b2df22922f3507d9dfdad4ea had 54 changed paths. All preserved in signed and published archive ceeca1fe3436ac2f95b5a45947a38791436c56de (tree 2cf7e9923ae038b781671f24045f1a6bd36b42b9); PHP-CS-Fixer changed 0 of 12 staged PHP files. No retired policy namespace references in live source/config/tests. Existing historical backup/master-before-rebase remains local pending secret-safe disposition.
+- GitHub master a1e11b5d4629263f60d7beda5ba2592582632f81 diverges from Symfony 8 contour. Common base 977fcc786393efdff018e0664fcda0e84dfc661f. Merge preview 8e9e3fdf7b6744ff51664fde7ca83545be5530b2: 861 conflicts, including 668 source and 178 test paths. All 62 candidate-side commits verified by GitHub. Do not merge by wholesale replacement. Preserve and reconcile distinct master address-flow behavior (bfe3212), deployment/browser tools (a0e5b32), and earlier master changes; master fixture front controller must not substitute for the real Symfony runtime. No canonical merge yet.
+- Standalone security lock signed 1938590ba15cfaf5a0dcba0d22fcb75b4fb54380: 18 scoped updates (17 advisory-bearing packages and solver-required Symfony DependencyInjection); 0 additions/removals; all 8 path package refs preserved at exact commits. SHA256 b2e39829bc0fff4c49e44e5c3623c6a185a7f9a1dab575ba15f666dbb28d33c3. Both manifests valid; composer audit exit 0. No Host lock changes.
+- D: volume exhausted during standalone install (errno 28; 7,286,784 bytes free at observation). Fresh C: temporary runtime archive with identical source/lock and eight exact path checkouts installed all 150 packages; installed refs and physical package manifests verified. Existing D: evidence and failed stage untouched. Gating executable bin/gating missing from pinned dependency payload; no Gating pass claimed.
+- Baseline unit/contract 26 tests / 232 assertions initially had invalid PHPUnit root pathCoverage attribute; removed attribute while retaining explicit composer test:coverage CLI option. FrameworkBundle kernel.secret missing: configured framework.secret from APP_SECRET, with no checked-in secret or default. Isolated recheck with process-local random secret and unreachable provider endpoints: 26/26, 232 assertions, exit 0 and container lint exit 0.
+- Explicit Config suite 14 tests / 77 assertions had eight failures due governance YAML lacking controller binding. Four other routes have deliberate path-only expectations. Inspect actual Host/standalone routing contract and authorization before restoring bindings; do not hide failures or expose governance mutation endpoints by accident. Full standalone catalog/browser and master semantic reconciliation pending. No database, deployment, canonical or Host changes.
+
 ## 2026-09-30 — Engine task engine-20260930143614-locating-8d7c7c
 
 ### Reconnaissance baseline
