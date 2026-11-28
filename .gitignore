@@ -1,6 +1,11 @@
 # Composer
 /vendor/
 
+# JavaScript tooling
+/node_modules/
+/test-results/
+/playwright-report/
+
 # Logs and caches
 /var/
 /var/logs/

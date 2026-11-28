@@ -10,7 +10,7 @@ final class LocationGovernanceExecutionConfigTest extends TestCase
 {
     public function testGovernanceExecutionRouteExists(): void
     {
-        $contents = file_get_contents(__DIR__.'/../../config/routes/locator_governance_execution.yaml');
+        $contents = file_get_contents(__DIR__.'/../../config/routes/location_governance_execution.yaml');
         self::assertIsString($contents);
         self::assertStringContainsString('/location/governance/execution', $contents);
         self::assertStringContainsString('LocationGovernanceExecutionHttpService', $contents);

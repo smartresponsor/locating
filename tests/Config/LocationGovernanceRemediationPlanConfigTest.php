@@ -10,7 +10,7 @@ final class LocationGovernanceRemediationPlanConfigTest extends TestCase
 {
     public function testGovernanceRemediationPlanRouteExists(): void
     {
-        $contents = file_get_contents(__DIR__.'/../../config/routes/locator_governance_remediation_plans.yaml');
+        $contents = file_get_contents(__DIR__.'/../../config/routes/location_governance_remediation_plans.yaml');
         self::assertIsString($contents);
         self::assertStringContainsString('/location/governance/remediation-plans', $contents);
         self::assertStringContainsString('LocationGovernanceRemediationPlanHttpService', $contents);

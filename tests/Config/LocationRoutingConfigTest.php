@@ -10,7 +10,7 @@ final class LocationRoutingConfigTest extends TestCase
 {
     public function testAddressSuggestRouteIsDeclarativeAndPathOnly(): void
     {
-        $content = file_get_contents(__DIR__.'/../../config/routes/locator_address_suggest.yaml');
+        $content = file_get_contents(__DIR__.'/../../config/routes/location_address_suggest.yaml');
         self::assertIsString($content);
         self::assertStringContainsString('/location/address/suggest', $content);
         self::assertStringContainsString('methods: [GET]', $content);
@@ -21,7 +21,7 @@ final class LocationRoutingConfigTest extends TestCase
 
     public function testAddressReverseRouteIsDeclarativeAndPathOnly(): void
     {
-        $content = file_get_contents(__DIR__.'/../../config/routes/locator_reverse.yaml');
+        $content = file_get_contents(__DIR__.'/../../config/routes/location_reverse.yaml');
         self::assertIsString($content);
         self::assertStringContainsString('/location/address/reverse', $content);
         self::assertStringContainsString('methods: [GET]', $content);
@@ -32,8 +32,8 @@ final class LocationRoutingConfigTest extends TestCase
 
     public function testStatusAndMetricsRoutesAreDeclarativeAndPathOnly(): void
     {
-        $status = file_get_contents(__DIR__.'/../../config/routes/locator_status.yaml');
-        $metrics = file_get_contents(__DIR__.'/../../config/routes/locator_metrics.yaml');
+        $status = file_get_contents(__DIR__.'/../../config/routes/location_status.yaml');
+        $metrics = file_get_contents(__DIR__.'/../../config/routes/location_metrics.yaml');
 
         self::assertIsString($status);
         self::assertIsString($metrics);

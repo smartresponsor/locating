@@ -1,6 +1,6 @@
 # Locating
 
-`locating/location` is the SmartResponsor stateless location-processing component for address parsing, normalization, validation, suggestion, reverse lookup, provider routing, and geospatial support.
+`locating/location` is a stateless location-processing component for address parsing, normalization, validation, suggestion, reverse lookup, provider routing, and geospatial support.
 
 ## Component boundary
 

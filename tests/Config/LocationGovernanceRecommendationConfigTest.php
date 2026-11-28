@@ -10,7 +10,7 @@ final class LocationGovernanceRecommendationConfigTest extends TestCase
 {
     public function testGovernanceRecommendationRouteTargetsAppService(): void
     {
-        $route = file_get_contents(__DIR__.'/../../config/routes/locator_governance_recommendations.yaml');
+        $route = file_get_contents(__DIR__.'/../../config/routes/location_governance_recommendations.yaml');
 
         self::assertIsString($route);
         self::assertStringContainsString('/location/governance/recommendations', $route);

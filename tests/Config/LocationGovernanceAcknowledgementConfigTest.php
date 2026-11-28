@@ -10,7 +10,7 @@ final class LocationGovernanceAcknowledgementConfigTest extends TestCase
 {
     public function testGovernanceAcknowledgementRouteExists(): void
     {
-        $contents = file_get_contents(__DIR__.'/../../config/routes/locator_governance_acknowledgements.yaml');
+        $contents = file_get_contents(__DIR__.'/../../config/routes/location_governance_acknowledgements.yaml');
         self::assertIsString($contents);
         self::assertStringContainsString('/location/governance/acknowledgements', $contents);
         self::assertStringContainsString('LocationGovernanceAcknowledgementHttpService', $contents);

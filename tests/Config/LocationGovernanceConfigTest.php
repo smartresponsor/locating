@@ -10,7 +10,7 @@ final class LocationGovernanceConfigTest extends TestCase
 {
     public function testGovernanceRouteAndServiceAliasExist(): void
     {
-        $routes = (string) file_get_contents(__DIR__.'/../../config/routes/locator_governance.yaml');
+        $routes = (string) file_get_contents(__DIR__.'/../../config/routes/location_governance.yaml');
         $services = (string) file_get_contents(__DIR__.'/../../config/services.php');
 
         self::assertStringContainsString('/location/governance', $routes);

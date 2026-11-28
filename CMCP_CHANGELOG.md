@@ -1,5 +1,76 @@
 # CMCP execution journal
 
+## 2026-09-30 — Engine task engine-20260930143614-locating-8d7c7c
+
+### Reconnaissance baseline
+
+- Workspace: `D:\\PhpstormProjects\\www\\Locating`; branch `env/locating-l2`; baseline HEAD `c5d5c98e8cf8d2d0b2df22922f3507d9dfdad4ea`; upstream was synchronized at reconnaissance.
+- Preserved pre-existing in-scope work: Gating artifact-boundary cleanup in `.gating/README.md` / `AGENTS.md` and the in-progress runtime routing `Policy` + `PolicyInterface` move from Service roots to canonical Policy roots.
+- Consumed upstream CanonScanning evidence for fingerprint `7e9d60265ef11112d1b5eb32a3d887949c5768b0ef64f9558012ff60dee5b369`: central Gating was RED (15 failed rules) and Inspecting reported five medium-complexity observations. Inspecting was not redundantly re-run before mutation.
+- Read the mandatory Locating package/runtime contracts and the Objecting, Cruding, Viewing, Interfacing dependency contour, plus Gating/Canonization authority. Consulted Canonization textual rules including Canon006, Canon007, Canon052, and Canon053 directly; broader RED rules remain the subsequent remediation backlog.
+- Market/open-source contour: mature geocoding systems use provider abstraction, provider chaining/fallback, caching, rate limiting, and provider-specific clients. Those capabilities belong inside Locating; durable address persistence, generic CRUD, and platform shell ownership remain outside this component.
+
+### Target-to-canon mapping
+
+- Canon006: a Policy is a first-class technical role and belongs under `src/Policy` with a mirrored contract under `src/PolicyInterface`.
+- Canon007: the moved `PolicyInterface.php` path must declare `App\\Locating\\PolicyInterface\\Provider\\Location\\Runtime\\Routing`; the pre-existing move had retained the old ServiceInterface namespace and was therefore incomplete.
+- Canon052: consumer `.gating/` is artifact-only; executable policy belongs to the installed `gating/gate` package, and aggregate quality must execute `@gate`.
+- Canon053: Locating is not the root App host, so sibling symlink repositories are restricted to the canonical exception contour; Navigating remains a known separate RED item and is not changed blindly in this first bounded slice.
+
+### RC-critical workstream
+
+1. Finish the already-started routing Policy role migration without changing behavior.
+2. Restore PSR-4 literal identity for the moved interface.
+3. Run changed-file syntax, static analysis, local canon, central Gating, and relevant tests/runtime checks.
+4. Continue into the next independently safe RED cluster only after observing the post-mutation gate.
+
+### Execution checkpoint
+
+- Completed the in-progress runtime-routing Policy role move by correcting the moved interface namespace to `App\\Locating\\PolicyInterface\\Provider\\Location\\Runtime\\Routing`; the implementation already targets `src/Policy/` and preserves behavior.
+- Added `@gate` to the aggregate Composer `quality` script as required by Canon052.
+- Neutralized current Locating identity wording in `AGENTS.md` and the README opening sentence under Canon055; historical migration evidence and machine locators were not mass-rewritten.
+- Normalized all 13 component-owned YAML filenames from legacy `locator*.yaml` to the Canon038 `location_*.yaml` prefix and updated all live Config-test references plus the current status-route documentation reference.
+- Verification GREEN: `composer validate --strict`; PHP syntax for all 11 changed/new PHP files; Symfony `lint:yaml config` for all 13 YAML files; Symfony kernel bootstrap via `bin/console about` on PHP 8.4.13 / Symfony 8.1.7.
+- Live Config tests contain no remaining `locator_` YAML filename references.
+- Heavy `composer gate`, `stan`, `test`, `canon`, and `runtime:verify` execution could not start because Console MCP runtime admission remained blocked by system capacity. The latest retry returned `RUNTIME_CAPACITY_WAIT` with `RESOURCE_PRESSURE_WATCH`, `STABILITY_DEGRADED`, `ACTIVE_RUNTIME_FAILURE`, and `ENGINE_BACKLOG_HIGH`. No repository failure is inferred from an unstarted gate.
+- No browser/mobile UI surface changed in this checkpoint; behavioral visual verification is therefore not applicable to these mutations.
+
+### Dependency/tooling checkpoint
+
+- Removed unused `navigating/navigation` from Locating development and production manifests after repository-wide usage search found no Locating consumer outside Composer metadata/journal. Its forbidden sibling symlink was replaced by the canonical `../Failing` path repository.
+- Added mandatory standalone failure runtime: `failing/failure` in development/production manifests and `App\\Failing\\FailingBundle` in `config/bundles.php`.
+- Added Canon039 coverage execution: persistent `var/coverage/summary.txt` via PHPUnit path coverage and repository PHPUnit path-coverage capability.
+- Added Canon041 browser/UI tooling: Symfony BrowserKit, CssSelector, Panther, repository-local `@playwright/test`, Playwright config, npm test entrypoint, and a minimal runner smoke.
+- Scoped Composer update completed successfully: `failing/failure` installed, `navigating/navigation` removed from lock, Panther/BrowserKit/CssSelector installed, and related dependency graph refreshed. Composer reported no security advisories.
+- npm dependency materialization completed and `package-lock.json` was generated; `node_modules/`, `test-results/`, and `playwright-report/` are ignored as generated artifacts.
+- Post-materialization lightweight acceptance is GREEN: `composer validate --strict`, changed PHP syntax, 13/13 YAML lint, Symfony standalone bootstrap on PHP 8.4.13 / Symfony 8.1.8, and Playwright `npm test` 1/1 passed.
+- Heavy `composer gate` retry remains blocked before process start by Console MCP `RUNTIME_CAPACITY_ADMIT_LIGHT_ONLY` with `RESOURCE_PRESSURE_WATCH` and `ENGINE_BACKLOG_HIGH`. No heavy-gate result exists yet, so staging/commit/push remains deferred.
+
+### Growth workstream
+
+- Post-RC only: reduce high cyclomatic complexity in Mapbox/provider routing; improve provider diagnostics, cache-policy visibility, quota/budget observability, and provider-neutral DX/API surfaces.
+- Growth does not block RC unless a concrete correctness/operability gate promotes an item.
+
+### Risks / boundaries
+
+- No destructive cleanup, reset, stash, or overwrite of pre-existing work.
+- No generic CRUD implementation inside Locating; Cruding remains owner.
+- No durable address persistence inside Locating.
+- No speculative tenant-to-vendor rewrite without semantic proof across the whole affected contract.
+- Navigating is not patched merely to satisfy a dependency contour.
+
+### Gates selected
+
+- changed PHP syntax
+- `composer validate --strict`
+- `composer stan`
+- `composer test`
+- `composer runtime:verify`
+- `composer canon`
+- `composer gate`
+- final Git diff/status/branch/upstream inspection
+
+
 ## 2026-09-20 — Locating RC hardening
 
 ### Reconnaissance baseline

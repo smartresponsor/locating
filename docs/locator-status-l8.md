@@ -20,7 +20,7 @@ Status endpoint:
 
 - App\ServiceInterface\Locator\LocationStatusHttpServiceInterface
 - App\Service\Locator\LocationStatusHttpService
-- Route: GET /locator/status (config/routes/locator_status.yaml)
+- Route: GET /locator/status (config/routes/location_status.yaml)
 
 Response shape:
 

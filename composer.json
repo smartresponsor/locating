@@ -21,8 +21,8 @@
     "easycorp/easyadmin-bundle": "^5.0",
     "collectioning/collection": "dev-master",
     "cruding/crud": "dev-master",
+    "failing/failure": "dev-master",
     "interfacing/interface": "dev-master",
-    "navigating/navigation": "dev-master",
     "objecting/object": "dev-master",
     "tabling/table": "dev-master",
     "viewing/view": "dev-master"
@@ -34,6 +34,9 @@
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^10.5",
     "phpstan/phpstan-phpunit": "^2.0",
+    "symfony/browser-kit": "^8.1",
+    "symfony/css-selector": "^8.1",
+    "symfony/panther": "^2.2",
     "gating/gate": "dev-master"
   },
   "config": {
@@ -178,6 +181,10 @@
     "stan": "phpstan analyse -c phpstan.neon",
     "runtime:verify": "php bin/console about --env=test --no-interaction",
     "test": "phpunit -c phpunit.xml.dist",
+    "test:coverage": [
+      "@php -r \"if (!is_dir('var/coverage')) { mkdir('var/coverage', 0777, true); }\"",
+      "@php -d xdebug.mode=coverage vendor/bin/phpunit -c phpunit.xml.dist --path-coverage --coverage-text=var/coverage/summary.txt"
+    ],
     "test:security:symfony": "phpunit -c phpunit.xml.dist --testsuite security",
     "test:locator": "phpunit -c phpunit.xml.dist tests/Locator",
     "canon": "@canon:all",
@@ -250,7 +257,8 @@
     "quality": [
       "@cs:check",
       "@stan",
-      "@test"
+      "@test",
+      "@gate"
     ]
   },
   "autoload-dev": {
@@ -311,11 +319,11 @@
     },
     {
       "type": "path",
-      "url": "../Navigating",
+      "url": "../Failing",
       "options": {
         "symlink": true,
         "versions": {
-          "navigating/navigation": "dev-master"
+          "failing/failure": "dev-master"
         }
       }
     },

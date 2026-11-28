@@ -3,7 +3,8 @@
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          colors="true"
-         cacheDirectory=".phpunit.cache">
+         cacheDirectory=".phpunit.cache"
+         pathCoverage="true">
     <testsuites>
         <testsuite name="locator-unit">
             <directory suffix="Test.php">tests/Locator</directory>

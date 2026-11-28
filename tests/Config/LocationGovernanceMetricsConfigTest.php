@@ -10,7 +10,7 @@ final class LocationGovernanceMetricsConfigTest extends TestCase
 {
     public function testGovernanceMetricsRouteAndServiceAliasExist(): void
     {
-        $routes = (string) file_get_contents(__DIR__.'/../../config/routes/locator_governance_metrics.yaml');
+        $routes = (string) file_get_contents(__DIR__.'/../../config/routes/location_governance_metrics.yaml');
         $services = (string) file_get_contents(__DIR__.'/../../config/services.php');
 
         self::assertStringContainsString('/location/governance/metrics', $routes);
