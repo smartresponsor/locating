@@ -1,61 +1,47 @@
-# Locator (Smartresponsor)
+# Locating
 
-Locator is a PHP 8.2+ geocoding and address-processing component with provider routing, caching, resilience decorators, tenant-aware controls, and observability hooks.
+`locating/location` is a stateless location-processing component for address parsing, normalization, validation, suggestion, reverse lookup, provider routing, and geospatial support.
 
-## Quick start
+## Component boundary
 
-1. Validate dependencies and metadata:
-   ```bash
-   composer validate --strict
-   ```
-2. Install dependencies:
-   ```bash
-   composer install
-   ```
-3. Run default test suite:
-   ```bash
-   composer test
-   ```
+Locating owns computation and provider orchestration. It does not own durable Doctrine address persistence. Durable address records belong to Addressing; the host application coordinates Locating validation with Addressing persistence.
 
-## Project structure
+The canonical PHP namespace is `App\Locating\` and Composer maps it directly to `src/`. Namespace and filesystem paths are required to match PSR-4 exactly.
 
-- `src/Contract` and `src/ServiceInterface`: public and internal service contracts (currently being converged).
-- `src/Service`, `src/Entity`: domain logic and value models.
-- No `src/Domain` wrapper directory: code is grouped by technical layer wrappers only.
-- `src/Integration`, `src/Infrastructure`: provider adapters, caches, rate-limiters, telemetry, and runtime integration pieces.
-- `src/Controller`: HTTP endpoints for locator operations and status/metrics.
-- `config/routes`: route declarations for API endpoints.
-- `tests/Locator`: unit, integration, contract, and smoke tests.
-- `docs` and `report`: architecture notes, operational guidance, release-readiness and audit materials.
+The current runtime is organized around canonical component layers such as:
 
-## Testing matrix
+- `Model` / `ModelInterface` for immutable inputs, results, and value shapes.
+- `Service` / `ServiceInterface` for application behavior and contracts.
+- `Infrastructure` / `InfrastructureInterface` for runtime backends.
+- `Integration` for external provider/client implementations.
+- `ReadModel` / `ReadModelInterface` for observability and governance projections.
+- `Controller` / `ControllerInterface`, `Message`, and `MessageHandler` for transport boundaries.
 
-Defined in `phpunit.xml.dist`:
-- `locator-unit`
-- `locator-integration`
-- `locator-contract`
-- `locator-smoke`
+Legacy `Smartresponsor\*`, `Bridge/Legacy`, parallel `*/Locator` runtime trees, and Entity-shaped non-persistent value objects are retired from the active component surface.
 
-Examples:
-```bash
-php vendor/bin/phpunit -c phpunit.xml.dist --testsuite locator-unit
-php vendor/bin/phpunit -c phpunit.xml.dist --testsuite locator-contract
+## Validation
+
+Use the repository-declared Composer scripts:
+
+```text
+composer validate
+composer run-script cs:check
+composer run-script lint
+composer run-script test
+composer run-script canon
+composer run-script stan
 ```
 
-## CI
+`composer run-script canon` verifies the component namespace/path contract and the cumulative Locating normalization gates under `.gate/check/` and `tools/canon/`.
 
-GitHub Actions workflow `.github/workflows/ci.yml` runs:
-- Composer validation
-- Syntax lint
-- PHPUnit test suites
-- PHPStan analysis
-- Smoke gate checks
+Generated `report/locating-*-latest.*` files are diagnostic outputs and are intentionally not source-controlled because they include run timestamps. Historical migration evidence remains under `report/` and `docs/` where it is explicitly retained.
 
-## Hardening reports
+## Runtime notes
 
-- Analysis: `report/locator-production-hardening-plan-2026-02.md`
-- Concrete fix plan and implementation status: `report/locator-production-hardening-fixes-2026-02.md`
+Provider-specific runtime and infrastructure live under `Provider/Location` rather than a parallel `Locator` hierarchy. Address pipeline consumers should depend on `App\Locating\ServiceInterface\AddressPipelineInterface` rather than the concrete implementation.
 
-## Engineering hardening plan
+Deployment configuration belongs under `deploy/`; legacy root/archive deployment artifacts are not part of the runtime contract.
 
-See `docs/locator-engineering-plan-2026-02.md` for a prioritized production-hardening backlog and commit units.
+## Historical documentation
+
+The repository contains historical engineering and canonization notes under `docs/` and `report/legacy/`. They document how the consolidated source was reduced to the current Locating component but are not authoritative over the current code, Composer configuration, executable gates, or tests.

@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Locating\Tests\Infrastructure\Batch\Location;
+
+use App\Locating\HandlerInterface\Batch\Location\AddressBatchMessageHandlerInterface;
+use App\Locating\Message\Batch\Location\AddressBatchMessage;
+use App\Locating\Service\Batch\Location\InMemoryAddressBatchMessageBus;
+use PHPUnit\Framework\TestCase;
+
+final class InMemoryAddressBatchMessageBusTest extends TestCase
+{
+    public function testDispatchInvokesAppHandler(): void
+    {
+        $handler = new class () implements AddressBatchMessageHandlerInterface {
+            /** @var list<array{0:string,1:array<string,mixed>}> */
+            public array $seen = [];
+
+            public function __invoke(\App\Locating\MessageInterface\Batch\Location\AddressBatchMessageInterface $message): void
+            {
+                $this->seen[] = [$message->jobId(), $message->payload()];
+            }
+        };
+
+        $bus = new InMemoryAddressBatchMessageBus($handler);
+        $bus->dispatch(new AddressBatchMessage('job-27', ['raw' => 'bar']));
+
+        self::assertSame([['job-27', ['raw' => 'bar']]], $handler->seen);
+    }
+}
