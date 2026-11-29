@@ -85,12 +85,23 @@ final class LocationRouteRuntimeTest extends TestCase
             self::assertSame(200, $response->getStatusCode());
             $kernel->terminate($request, $response);
 
-            foreach (['/locator/status', '/locator/address/suggest', '/locator/address/reverse'] as $path) {
+            foreach (['/locator/status', '/locator/address/suggest', '/locator/address/reverse', '/locator/metrics'] as $path) {
                 $request = Request::create($path);
                 $response = $kernel->handle($request);
                 self::assertSame(401, $response->getStatusCode(), $path);
                 $kernel->terminate($request, $response);
             }
+
+            $metrics = [];
+            foreach (['/location/metrics', '/locator/metrics'] as $path) {
+                $request = Request::create($path, 'GET', [], [], [], ['HTTP_X_API_KEY' => $key]);
+                $response = $kernel->handle($request);
+                self::assertSame(200, $response->getStatusCode(), $path);
+                self::assertStringContainsString('text/plain', (string) $response->headers->get('Content-Type'));
+                $metrics[] = $response->getContent();
+                $kernel->terminate($request, $response);
+            }
+            self::assertSame($metrics[0], $metrics[1]);
 
             putenv('API_KEY');
             foreach ([

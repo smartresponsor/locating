@@ -9,6 +9,8 @@ return static function (RoutingConfigurator $routes): void {
         ->controller(\App\Locating\Controller\Http\Location\RootController::class)->methods(['GET']);
     $routes->add('locating_legacy_index', '/index.php')
         ->controller(\App\Locating\Controller\Http\Location\RootController::class)->methods(['GET']);
+    $routes->add('locating_legacy_metrics', '/locator/metrics')
+        ->controller(\App\Locating\Controller\Http\Location\MetricsController::class)->methods(['GET']);
     $routes->add('locating_legacy_status', '/locator/status')
         ->controller(\App\Locating\Controller\Http\Location\StatusController::class)->methods(['GET']);
     $routes->add('locating_legacy_address_suggest', '/locator/address/suggest')

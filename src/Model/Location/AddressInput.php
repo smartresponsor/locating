@@ -18,8 +18,42 @@ final class AddressInput implements AddressInputInterface
      */
     public function __construct(
         private readonly string $raw,
-        private readonly array $data = [],
+        array|string|null $data = [],
+        ?string $countryCode = null,
+        ?string $region = null,
+        ?string $city = null,
+        ?string $postalCode = null,
+        ?string $street = null,
+        ?string $house = null,
+        ?string $unit = null,
     ) {
+        if (is_array($data) && ([] !== $data || null === ($countryCode ?? $region ?? $city ?? $postalCode ?? $street ?? $house ?? $unit))) {
+            $this->data = $data;
+        } else {
+            $this->data = array_filter([
+                'countryCode' => self::normalizeCountryCode(is_string($data) ? $data : $countryCode),
+                'region' => $region, 'city' => $city, 'postalCode' => $postalCode,
+                'street' => $street, 'house' => $house, 'unit' => $unit,
+            ], static fn (?string $value): bool => null !== $value && '' !== $value);
+        }
+    }
+
+    /** @var array<string, mixed> */
+    private readonly array $data;
+
+    public function rawLine(): string
+    {
+        return $this->raw;
+    }
+
+    public function countryCode(): ?string
+    {
+        return self::normalizeCountryCode($this->data['countryCode'] ?? null);
+    }
+
+    private static function normalizeCountryCode(mixed $value): ?string
+    {
+        return is_string($value) && '' !== trim($value) ? strtoupper(trim($value)) : null;
     }
 
     /**

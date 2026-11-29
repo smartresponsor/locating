@@ -59,6 +59,26 @@ final class AddressResult implements AddressReverseResultInterface
         return $this->providerKey;
     }
 
+    public function componentValue(string $key): ?string
+    {
+        return $this->addressData?->toComponentMap()[$key] ?? null;
+    }
+
+    public function normalizedLine(): ?string
+    {
+        if (null === $this->addressData) {
+            return null;
+        }
+        $values = $this->addressData->toArray();
+        $parts = [];
+        foreach (['street', 'city', 'region', 'postalCode', 'countryCode'] as $key) {
+            if ('' !== $values[$key]) {
+                $parts[] = $values[$key];
+            }
+        }
+        return [] === $parts ? null : implode(', ', $parts);
+    }
+
     public function toArray(): array
     {
         return [

@@ -45,4 +45,43 @@ final class AddressSemanticReconciliationTest extends TestCase
         self::assertSame($payload, (new LocationViewFactory())->createSuggestionView($rebuilt)->toArray());
         self::assertArrayNotHasKey('score', $input->toArray());
     }
+
+    public function testMasterComponentAccessorsAndStructuredInputPreserveCanonicalShape(): void
+    {
+        $input = new AddressInput('raw', countryCode: ' us ', city: 'Houston', street: 'Main', unit: '0');
+        self::assertSame('raw', $input->rawLine());
+        self::assertSame('US', $input->countryCode());
+        self::assertSame(['countryCode' => 'US', 'city' => 'Houston', 'street' => 'Main', 'unit' => '0'], $input->data());
+        $data = AddressData::fromArray($input->data());
+        self::assertSame(['street' => 'Main', 'city' => 'Houston', 'countryCode' => 'US', 'unit' => '0'], $data->toComponentMap());
+        $view = AddressView::fromArray($data->toArray());
+        self::assertSame($data->toComponentMap(), $view->toComponentMap());
+        self::assertSame('0', $view->unit());
+        $result = \App\Locating\Model\Location\AddressResult::create(\App\Locating\Model\Location\AddressStatus::VERIFIED, $data);
+        self::assertSame('Main, Houston, US', $result->normalizedLine());
+        self::assertSame('0', $result->componentValue('unit'));
+        self::assertNull($result->componentValue('region'));
+        $empty = \App\Locating\Model\Location\AddressResult::create(\App\Locating\Model\Location\AddressStatus::PARTIAL, null);
+        self::assertNull($empty->componentValue('unit'));
+        self::assertNull($empty->normalizedLine());
+        self::assertArrayNotHasKey('normalizedLine', $result->toArray());
+    }
+
+    public function testMasterScoringOperationsAreImmutable(): void
+    {
+        $original = new AddressSuggestion('Main', AddressData::fromArray(['street' => 'Main']), 'fixture');
+        $ranked = $original->withScore(0.5, ['similarity' => 0.5]);
+        self::assertNull($original->score());
+        self::assertSame([], $original->rankReason());
+        self::assertArrayNotHasKey('score', $original->toArray());
+        self::assertSame(0.5, $ranked->score());
+        self::assertSame(['similarity' => 0.5], $ranked->rankReason());
+        $result = (new LocationResultFactory())->createSuggestionResultFromArray($ranked->toArray());
+        self::assertSame(0.5, $result->score());
+        self::assertSame(0.25, $result->withScore(0.25, ['similarity' => 0.25])->score());
+        self::assertSame(0.5, $result->score());
+        $view = (new LocationViewFactory())->createSuggestionView($result);
+        self::assertSame($result->rankReason(), $view->rankReason());
+        self::assertSame($result->score(), $view->score());
+    }
 }

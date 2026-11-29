@@ -39,6 +39,23 @@ final class AddressSuggestionResult implements AddressSuggestionResultInterface
         return $this->providerKey;
     }
 
+    public function score(): ?float
+    {
+        return $this->score;
+    }
+
+    /** @return array<string, float> */
+    public function rankReason(): array
+    {
+        return $this->rankReason;
+    }
+
+    /** @param array<string, float> $reason */
+    public function withScore(float $score, array $reason): self
+    {
+        return new self($this->label, $this->address, $this->providerKey, $score, $reason);
+    }
+
     public function toArray(): array
     {
         return [

@@ -39,6 +39,17 @@ final class AddressSuggestionView implements AddressSuggestionViewInterface
         return $this->providerKey;
     }
 
+    public function score(): ?float
+    {
+        return $this->score;
+    }
+
+    /** @return array<string, float> */
+    public function rankReason(): array
+    {
+        return $this->rankReason;
+    }
+
     public function toArray(): array
     {
         return [

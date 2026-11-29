@@ -2,6 +2,13 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Reviewed two-parent merge candidate
+
+- Exact parents: 5c590635468ca6864e6c6fb089b4048e17f0a139 and a1e11b5d4629263f60d7beda5ba2592582632f81. Actual 865 conflicts matched preview; 950 review paths, including three canonical rename-source paths initially hidden by rename-aware diff. Explicit per-path resolution preserved candidate baseline tree 646ccf272fc8891838358f94e9c78f36c42c76c4 before semantic ports. Both historical trees remain available through merge ancestry.
+- Path disposition manifest: docs/locating-merge-resolution-20261128.json, SHA256 345bc369bdbcf02cc342b233e35ba5b1584493214bf2f921f432e9b0bd14f227. 318 historical paths remain parity-open; retaining history is not proof of active capability equivalence or authorization to retire those capabilities. Manifest is a candidate resolution record, not canonical admission.
+- Ported remaining concrete-model structured input, sparse component map, componentValue/normalizedLine, immutable score accessors, legacy metrics route with matching API-key authorization, fixture environment handling and fixer cache ignore. Existing JSON shapes preserved; public interfaces unchanged. No runtime worker or obsolete bundle restored.
+- Final merged runtime acceptance: 1470 tracked files synchronized and checked against isolated stage, 196 tests / 997 assertions, 11 changed PHP files linted, 8/8 sibling pins, 150/150 installed Composer graph, container lint PASS. Lock SHA256 unchanged b2e39829bc0fff4c49e44e5c3623c6a185a7f9a1dab575ba15f666dbb28d33c3. Docker deferred by owner, CI not confirmed, no external provider requests. Canonical master update and Host repin remain separate gates.
+
 ### Selector composition and restored CLI
 
 - Restored LocatorSelector as an independent canonical Symfony service, OpenStreetMapLocator and OpenStreetMapProvider, and nested locating.selector settings for DSNs, retry, circuit breaker, adaptive/negative TTL, cache capacity and metrics window. Fixed authority-less DSN parsing. Use configured Nominatim base/contact, select by healthy provider priority, retain per-provider decorator and cache state; successful breaker calls reset failure count, retry avoids final unnecessary sleep. No implicit fallback when no configured provider is healthy. Current address HTTP composition unchanged.

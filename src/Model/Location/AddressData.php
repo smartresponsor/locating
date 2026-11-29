@@ -31,6 +31,12 @@ final class AddressData
             $string($a['unit'] ?? null),
         );
     }
+    /** @return array<string, string> */
+    public function toComponentMap(): array
+    {
+        return array_filter($this->toArray(), static fn (string $value): bool => '' !== $value);
+    }
+
     public function oneLine(): string
     {
         return trim($this->street.', '.$this->city.', '.$this->region.' '.$this->postalCode.', '.$this->countryCode);

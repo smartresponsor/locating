@@ -26,8 +26,10 @@ if (PHP_SAPI !== 'cli') {
  *   LOCATOR_TENANT     Tenant id header (default: demo)
  */
 
-$baseUrl = getenv('LOCATOR_BASE_URL') ?: 'http://localhost:8000';
-$tenant = getenv('LOCATOR_TENANT') ?: 'demo';
+$baseUrl = getenv('LOCATOR_BASE_URL');
+$tenant = getenv('LOCATOR_TENANT');
+$baseUrl = is_string($baseUrl) && $baseUrl !== '' ? $baseUrl : 'http://localhost:8000';
+$tenant = is_string($tenant) && $tenant !== '' ? $tenant : 'demo';
 
 $fixturePath = __DIR__ . '/../tests/Locator/Fixture/address-golden.ndjson';
 

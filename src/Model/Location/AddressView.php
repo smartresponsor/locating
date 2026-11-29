@@ -67,6 +67,22 @@ final class AddressView implements AddressViewInterface
         return $this->countryCode;
     }
 
+    public function house(): ?string
+    {
+        return $this->house;
+    }
+
+    public function unit(): ?string
+    {
+        return $this->unit;
+    }
+
+    /** @return array<string, string> */
+    public function toComponentMap(): array
+    {
+        return array_filter($this->toArray(), static fn (string $value): bool => '' !== $value);
+    }
+
     public function toArray(): array
     {
         return [
