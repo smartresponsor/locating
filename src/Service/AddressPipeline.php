@@ -8,9 +8,15 @@ use App\Locating\Model\AddressInput;
 use App\Locating\Model\AddressPipelineResult;
 use App\Locating\Model\AddressView;
 use App\Locating\ServiceInterface\AddressPipelineInterface;
+use App\Locating\ServiceInterface\Address\Location\AddressParserInterface;
+use App\Locating\Service\Address\Location\AddressParser;
 
 final readonly class AddressPipeline implements AddressPipelineInterface
 {
+    public function __construct(private AddressParserInterface $parser = new AddressParser())
+    {
+    }
+
     public function process(AddressInput $input): AddressPipelineResult
     {
         $address = $this->normalize($this->parse($input));
@@ -37,19 +43,7 @@ final readonly class AddressPipeline implements AddressPipelineInterface
 
     private function parse(AddressInput $input): AddressView
     {
-        if ([] !== $input->data()) {
-            return AddressView::fromArray($input->data());
-        }
-
-        $parts = array_map('trim', explode(',', trim($input->raw())));
-
-        return new AddressView(
-            $parts[0],
-            $parts[1] ?? '',
-            $parts[2] ?? '',
-            $parts[3] ?? '',
-            strtoupper($parts[4] ?? ''),
-        );
+        return AddressView::fromArray($this->parser->parse(new \App\Locating\Model\Location\AddressInput($input->raw(), $input->data()))->toArray());
     }
 
     private function normalize(AddressView $address): AddressView

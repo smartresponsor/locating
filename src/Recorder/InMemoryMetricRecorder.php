@@ -66,7 +66,7 @@ final class InMemoryMetricRecorder implements InMemoryMetricRecorderInterface, L
 
         foreach ($operationList as $operation) {
             $latencyCount = $this->countByOperation[$operation] ?? 0;
-            $count = $this->counterCountByOperation[$operation] ?? $latencyCount;
+            $count = max($latencyCount, $this->counterCountByOperation[$operation] ?? 0);
             $sum = $this->latencySumByOperation[$operation] ?? 0.0;
             $errorCount = $this->errorCountByOperation[$operation] ?? 0;
 

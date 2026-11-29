@@ -2,6 +2,11 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Canonical compatibility and merge preflight
+
+- Docker build/runtime deferred by owner; no container deployment. Reviewed remaining master-only retry/retention/metric and Host-facing contracts. Existing RetryPolicy and retention abstractions retained; restored mixed metric count as max(latency samples, counter samples), preserving actual latency denominator. Host-facing AddressPipeline now delegates parsing to canonical strategy-aware parser without changing public input/result contracts or validation status policy. Legacy suggest/reverse HTTP services now share numeric validation behavior with controllers. Four regression tests; exact installed graph 150/150, container lint, 188/188 tests / 926 assertions PASS.
+- Non-checkout merge-tree preview for 499876777b3c5f0c0c978c3ab032c02a2b55e545 against a1e11b5d4629263f60d7beda5ba2592582632f81: tree 38ab4b8aacec012172134eb1ec86c483e401a7b2; 863 conflicts (667 source, 179 tests, 17 other). Master delta inventory 740 paths: 6 exact blobs, 49 master deletions, 365 same-basename relocation candidates, 25 differing same paths, 295 no basename match. This is a classification, not proof of functional equivalence. No blanket ours merge. Evidence SHA256 master-paths.json 828f487f8d91e42fa75d68512bf5139573df2f53d850f3919083c509532706ca; conflict-paths.txt 6418d7b204fabb9da7d5ae66b338a5b356999afdc86cc8a0ee81c0b97349376d. Legacy bin/locator still has obsolete SmartResponsor references; 33 historical .commanding files contain conflict markers. These were not executed or automatically restored. Canonical merge requires disposition of unresolved source/test and tooling paths.
+
 ### Local tooling and browser acceptance
 
 - Replaced the vacuous Playwright check with three real Chromium/HTTP tests (root rendering, canonical/legacy safe request parity, governance denial and missing route). Exact locked version 1.63.0 unavailable in npm offline cache; copied 187 existing local package files from matching installed versions into isolated C stage with SHA-256 source/destination checks. Browser behavior 3/3 PASS, no external provider calls. This is not fresh tarball integrity verification.
