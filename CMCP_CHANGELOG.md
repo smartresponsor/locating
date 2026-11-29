@@ -2,6 +2,13 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Historical policy regression recovery and authorization hardening
+
+- Parent 5c334807a5ca1e4d1a381a60618a94fd43247a12; exact historical master a1e11b5d4629263f60d7beda5ba2592582632f81. Declaration/method screening of 318 parity-open paths: 83 declaration/method candidates, 40 partial, 190 no symbol candidate, 5 other/no declaration. Evidence capability-symbol-map.json SHA256 4a1b0aa4aea1d131bc368279415720f5994a659310e810fa11822f16ad47def0, local Temp/locating-final-merge-5c59063. Screening is not semantic equivalence.
+- Recovered 26 historical policy tests into active PHPUnit component-unit catalog. 24 retain the historical assertions (canonical imports and mandatory PHPUnit assertions); LatencyForecast and RegionQuotaScheduler tests were corrected to exercise the actual historical source API, which never matched their old test calls. No production policy changes made for those tests. Recovered coverage: AdaptiveProviderOrder, AdaptiveQuota, AdaptiveTimeoutCalibrator, AdaptiveTimeout, AnomalyDetector, BanditPolicy, CacheProbe, CanaryGuard, CircuitTuningPolicy, ConfidenceEnsemble, CostAwareness, CostAwarePolicy, CostRoutePlanner, DegradeManager, FailoverMatrix, FraudSignalDetector, GeoFencePolicy, HedgePolicy, IpAuthzPolicy, LatencyForecast, QuotaGuard, RegionPolicyEngine, RegionQuotaScheduler, RegionTimeoutPolicy, SlaPolicy, TimeoutCalibrator. This does not certify all historical capabilities or retire the original path manifest.
+- Confirmed encoded-path authorization defect with a failing real-kernel regression (expected 401, received 200); subscriber now applies the same path decoding as Symfony URL matcher. Regression covers encoded location/governance prefixes, encoded separator, legacy metrics and valid key. No external requests or deployment.
+- Final exact isolated catalog 223/223 tests, 1063 assertions, 8/8 sibling pins, 150/150 installed graph, container lint PASS. Lock unchanged. Previous Host actual-install checkpoint 6667da0 pins the parent, not this security successor; requires renewed actual repin before admission. Docker/CI deferred; remaining historical parity explicitly open.
+
 ### Reviewed two-parent merge candidate
 
 - Exact parents: 5c590635468ca6864e6c6fb089b4048e17f0a139 and a1e11b5d4629263f60d7beda5ba2592582632f81. Actual 865 conflicts matched preview; 950 review paths, including three canonical rename-source paths initially hidden by rename-aware diff. Explicit per-path resolution preserved candidate baseline tree 646ccf272fc8891838358f94e9c78f36c42c76c4 before semantic ports. Both historical trees remain available through merge ancestry.

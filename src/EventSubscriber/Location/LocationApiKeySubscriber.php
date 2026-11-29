@@ -19,7 +19,9 @@ final class LocationApiKeySubscriber implements EventSubscriberInterface
     public function onRequest(RequestEvent $event): void
     {
         $request = $event->getRequest();
-        $path = $request->getPathInfo();
+        // Symfony's URL matcher decodes the path before resolving routes.
+        // Apply the same decoding to authorization classification.
+        $path = rawurldecode($request->getPathInfo());
         if (!str_starts_with($path, '/location/') && !str_starts_with($path, '/locator/')) {
             return;
         }

@@ -52,6 +52,37 @@ final class LocationRouteRuntimeTest extends TestCase
         }
     }
 
+    public function testEncodedLocationPathsCannotBypassKeyAuthorization(): void
+    {
+        $kernel = new Kernel('test', true);
+        $previous = getenv('API_KEY');
+        try {
+            $key = bin2hex(random_bytes(16));
+            foreach ([false, $key] as $configured) {
+                putenv($configured === false ? 'API_KEY' : 'API_KEY='.$configured);
+                foreach (['/location/%67overnance', '/%6cocation/governance', '/location/governance%2Faudit'] as $path) {
+                    $request = Request::create($path, 'GET');
+                    $response = $kernel->handle($request);
+                    self::assertSame(401, $response->getStatusCode(), $path);
+                    $kernel->terminate($request, $response);
+                }
+            }
+            foreach (['/%6cocator/metrics', '/%6cocation/metrics'] as $path) {
+                $request = Request::create($path, 'GET');
+                $response = $kernel->handle($request);
+                self::assertSame(401, $response->getStatusCode(), $path);
+                $kernel->terminate($request, $response);
+            }
+            $request = Request::create('/location/%67overnance', 'GET', [], [], [], ['HTTP_X_API_KEY' => $key]);
+            $response = $kernel->handle($request);
+            self::assertSame(200, $response->getStatusCode());
+            $kernel->terminate($request, $response);
+        } finally {
+            putenv($previous === false ? 'API_KEY' : 'API_KEY='.$previous);
+            $kernel->shutdown();
+        }
+    }
+
     public function testGovernanceRequiresConfiguredMatchingKeyBeforeDispatch(): void
     {
         $kernel = new Kernel('test', true);
