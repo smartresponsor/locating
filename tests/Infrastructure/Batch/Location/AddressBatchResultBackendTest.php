@@ -13,10 +13,11 @@ final class AddressBatchResultBackendTest extends TestCase
     {
         $backend = new AddressBatchResultBackend();
 
-        $record = $backend->create('accepted', ['street' => '1 Main'], [
+        $record = $backend->create('verified', ['street' => '1 Main'], [
             ['field' => 'street', 'code' => 'normalized', 'message' => 'ok'],
         ]);
 
-        self::assertSame('accepted', $record->toArray()['status']);
+        self::assertSame('verified', $record->toArray()['status']);
+        self::assertSame('rejected', $backend->create('accepted', null, [])->toArray()['status']);
     }
 }

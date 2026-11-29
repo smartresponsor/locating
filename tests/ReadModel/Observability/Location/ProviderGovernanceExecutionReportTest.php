@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Locating\Tests\Entity\Location;
+namespace App\Locating\Tests\ReadModel\Observability\Location;
 
 use App\Locating\ReadModel\Observability\Location\ProviderGovernanceExecutionItem;
 use App\Locating\ReadModel\Observability\Location\ProviderGovernanceExecutionReport;

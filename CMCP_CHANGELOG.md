@@ -2,6 +2,13 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Expanded component catalog acceptance
+
+- Found seven test families omitted by default PHPUnit configuration (132 tests). Combined discovery initially failed because 14 ReadModel tests retained duplicate Entity FQCNs. Aligned namespaces with their actual paths; retained both sets of tests and added component-unit suite.
+- Fixed synchronous batch createJob returning stale pre-dispatch snapshot; return refreshed stored job when available, preserving pending state for asynchronous dispatch. Corrected stale backend test using unsupported accepted status: test verified canonical status and explicit rejection of unknown accepted value. Existing enum and fail-closed mapping unchanged.
+- Exact C-volume expanded local catalog (locator-unit, locator-contract, component-unit, config, security) passed 178 tests / 853 assertions, no failures/errors/warnings. JUnit retained; integration/smoke/browser, master semantic port and Host remain separate.
+- Master-only inventory: 14 non-equivalent non-merge patches, 740 changed paths from merge base (576 source and 128 test paths). Address contract differences include house/unit and rank metadata plus strategy-based parsing. Do not restore old namespaces; port behavioral contracts with regressions before canonical merge.
+
 ### Standalone route and authorization acceptance
 
 - Confirmed 11 of 12 routes had no controller and reverse controller was not registered in standalone DI. Expanded the existing PHP route-binding config to 12 canonical controllers; retained path-only YAML declarations, exact names, paths and methods. Explicit DI registration and real router/DI regression prove declaration parity. Legacy HttpService assertions updated to canonical controller bindings, retaining path and service-alias checks.

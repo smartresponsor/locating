@@ -21,6 +21,15 @@
             <directory suffix="Test.php">tests/Locator/Smoke</directory>
             <file>tests/Locator/Integration/SmokeTest.php</file>
         </testsuite>
+        <testsuite name="component-unit">
+            <directory suffix="Test.php">tests/Service</directory>
+            <directory suffix="Test.php">tests/Entity</directory>
+            <directory suffix="Test.php">tests/Infrastructure</directory>
+            <directory suffix="Test.php">tests/ReadModel</directory>
+            <directory suffix="Test.php">tests/Controller</directory>
+            <directory suffix="Test.php">tests/MessageHandler</directory>
+            <directory suffix="Test.php">tests/Message</directory>
+        </testsuite>
         <testsuite name="config">
             <directory suffix="Test.php">tests/Config</directory>
         </testsuite>

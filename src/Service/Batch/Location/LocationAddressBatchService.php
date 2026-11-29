@@ -46,7 +46,7 @@ final class LocationAddressBatchService implements LocationAddressBatchServiceIn
             ]));
         }
 
-        return $job;
+        return $this->jobStore->find($jobId) ?? $job;
     }
 
     public function jobStatus(string $jobId): ?AddressBatchJobInterface

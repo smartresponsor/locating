@@ -7,7 +7,7 @@ declare(strict_types=1);
  * dev@highhopesamerica.com
  */
 
-namespace App\Locating\Tests\Entity\Location;
+namespace App\Locating\Tests\ReadModel\Observability\Location;
 
 use App\Locating\ReadModel\Observability\Location\LocationStatusReport;
 use App\Locating\ReadModel\Observability\Location\ProviderMetricSnapshot;
