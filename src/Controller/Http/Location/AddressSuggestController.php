@@ -27,7 +27,8 @@ final class AddressSuggestController implements AddressSuggestControllerInterfac
     {
         $query = trim((string) $request->query->get('query', ''));
         $country = $request->query->get('country');
-        $limit = (int) ((string) $request->query->get('limit', '5'));
+        $limitValue = $request->query->get('limit', '5');
+        $limit = is_numeric($limitValue) ? (int) $limitValue : 5;
 
         if ($limit <= 0) {
             $limit = 5;

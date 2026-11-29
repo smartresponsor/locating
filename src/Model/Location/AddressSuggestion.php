@@ -17,6 +17,9 @@ final class AddressSuggestion implements AddressSuggestionResultInterface
         private string $label,
         private AddressData $addressData,
         private ?string $providerKey = null,
+        private readonly ?float $score = null,
+        /** @var array<string, float> */
+        private readonly array $rankReason = [],
     ) {
     }
 
@@ -46,6 +49,6 @@ final class AddressSuggestion implements AddressSuggestionResultInterface
             'label' => $this->label,
             'address' => $this->address()->toArray(),
             'providerKey' => $this->providerKey,
-        ];
+        ] + (null === $this->score && [] === $this->rankReason ? [] : ['score' => $this->score, 'rankReason' => $this->rankReason]);
     }
 }

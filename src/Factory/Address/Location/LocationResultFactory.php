@@ -24,6 +24,8 @@ final class LocationResultFactory implements LocationResultFactoryInterface
             (string) $suggestion['label'],
             AddressView::fromArray($suggestion['address']),
             (string) $suggestion['providerKey'],
+            is_numeric($suggestion['score'] ?? null) && is_finite((float) $suggestion['score']) ? (float) $suggestion['score'] : null,
+            array_filter(is_array($suggestion['rankReason'] ?? null) ? $suggestion['rankReason'] : [], static fn (mixed $value): bool => (is_int($value) || is_float($value)) && is_finite((float) $value)),
         );
     }
 

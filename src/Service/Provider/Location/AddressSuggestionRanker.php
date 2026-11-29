@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Locating\Service\Provider\Location;
 
+use App\Locating\Model\Location\AddressSuggestionResult;
 use App\Locating\ModelInterface\Location\AddressSuggestionResultInterface;
 use App\Locating\ServiceInterface\Provider\Location\AddressSuggestionRankerInterface;
 
@@ -28,19 +29,25 @@ final class AddressSuggestionRanker implements AddressSuggestionRankerInterface
         foreach ($items as $index => $item) {
             $label = $item->label();
             $normalizedLabel = $this->normalize($label);
-            $score = $this->fuzzyScore($normalizedQuery, $normalizedLabel);
+            $similarity = $this->fuzzyScore($normalizedQuery, $normalizedLabel);
+            $countryBonus = 0.0;
 
             $itemCountryCode = strtoupper($item->address()->countryCode());
             if (null !== $normalizedCountryCode && '' !== $itemCountryCode && $itemCountryCode === $normalizedCountryCode) {
-                $score += 0.2;
+                $countryBonus = 0.2;
             }
 
-            $score -= min(strlen($label) / 1000.0, 0.1);
+            $lengthPenalty = min(strlen($label) / 1000.0, 0.1);
+            $score = $similarity + $countryBonus - $lengthPenalty;
 
             $scored[] = [
                 'index' => $index,
                 'score' => $score,
-                'item' => $item,
+                'item' => new AddressSuggestionResult($label, $item->address(), $item->providerKey(), $score, [
+                    'similarity' => $similarity,
+                    'countryBonus' => $countryBonus,
+                    'lengthPenalty' => -$lengthPenalty,
+                ]),
             ];
         }
 

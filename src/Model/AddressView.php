@@ -12,6 +12,8 @@ final readonly class AddressView
         private string $region,
         private string $postalCode,
         private string $countryCode,
+        private ?string $house = null,
+        private ?string $unit = null,
     ) {
     }
 
@@ -26,6 +28,8 @@ final readonly class AddressView
             $string($payload['region'] ?? null),
             $string($payload['postalCode'] ?? null),
             $string($payload['countryCode'] ?? null),
+            $string($payload['house'] ?? null),
+            $string($payload['unit'] ?? null),
         );
     }
 
@@ -50,7 +54,7 @@ final readonly class AddressView
         return $this->countryCode;
     }
 
-    /** @return array{street:string,city:string,region:string,postalCode:string,countryCode:string} */
+    /** @return array<string, string> */
     public function toArray(): array
     {
         return [
@@ -59,6 +63,6 @@ final readonly class AddressView
             'region' => $this->region,
             'postalCode' => $this->postalCode,
             'countryCode' => $this->countryCode,
-        ];
+        ] + array_filter(['house' => $this->house, 'unit' => $this->unit], static fn (?string $value): bool => null !== $value && '' !== $value);
     }
 }

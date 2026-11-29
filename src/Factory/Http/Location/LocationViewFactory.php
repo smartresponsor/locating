@@ -21,10 +21,14 @@ final class LocationViewFactory implements LocationViewFactoryInterface
 {
     public function createSuggestionView(AddressSuggestionResultInterface $suggestion): AddressSuggestionViewInterface
     {
+        $payload = $suggestion->toArray();
+
         return new AddressSuggestionView(
             $suggestion->label(),
             $suggestion->address(),
             $suggestion->providerKey(),
+            $payload['score'] ?? null,
+            $payload['rankReason'] ?? [],
         );
     }
 

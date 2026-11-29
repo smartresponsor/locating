@@ -21,12 +21,15 @@ final class AddressReverseResultNormalizer implements AddressReverseResultNormal
         $address = $result->address();
         $normalizedAddress = null;
         if (null !== $address) {
+            $components = $address->toArray();
             $normalizedAddress = new AddressView(
                 trim($address->street()),
                 trim($address->city()),
                 trim($address->region()),
                 trim($address->postalCode()),
                 strtoupper(trim('' !== $address->countryCode() ? $address->countryCode() : (string) ($countryCode ?? ''))),
+                trim($components['house'] ?? ''),
+                trim($components['unit'] ?? ''),
             );
         }
 

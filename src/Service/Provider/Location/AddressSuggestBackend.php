@@ -30,11 +30,12 @@ final class AddressSuggestBackend implements AddressSuggestBackendInterface
         $items = [];
         foreach ($this->providers as $provider) {
             foreach ($provider->suggest($query, $countryCode, $limit) as $suggestion) {
+                $payload = $suggestion->toArray();
                 $items[] = [
                     'label' => $suggestion->label(),
                     'address' => $suggestion->address()->toArray(),
                     'providerKey' => $suggestion->providerKey() ?? '',
-                ];
+                ] + array_intersect_key($payload, ['score' => true, 'rankReason' => true]);
                 if (count($items) >= $limit) {
                     return $items;
                 }

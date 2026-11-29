@@ -19,6 +19,8 @@ final class AddressView implements AddressViewInterface
         private readonly string $region,
         private readonly string $postalCode,
         private readonly string $countryCode,
+        private readonly ?string $house = null,
+        private readonly ?string $unit = null,
     ) {
     }
 
@@ -35,6 +37,8 @@ final class AddressView implements AddressViewInterface
             $string($payload['region'] ?? null),
             $string($payload['postalCode'] ?? null),
             $string($payload['countryCode'] ?? null),
+            $string($payload['house'] ?? null),
+            $string($payload['unit'] ?? null),
         );
     }
 
@@ -71,6 +75,6 @@ final class AddressView implements AddressViewInterface
             'region' => $this->region,
             'postalCode' => $this->postalCode,
             'countryCode' => $this->countryCode,
-        ];
+        ] + array_filter(['house' => $this->house, 'unit' => $this->unit], static fn (?string $value): bool => null !== $value && '' !== $value);
     }
 }

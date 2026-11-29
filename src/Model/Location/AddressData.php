@@ -6,13 +6,14 @@ namespace App\Locating\Model\Location;
 
 final class AddressData
 {
-    public function __construct(public string $street, public string $city, public string $region, public string $postalCode, public string $countryCode)
+    public function __construct(public string $street, public string $city, public string $region, public string $postalCode, public string $countryCode, public ?string $house = null, public ?string $unit = null)
     {
     }
-    /** @return array{street:string,city:string,region:string,postalCode:string,countryCode:string} */
+    /** @return array<string, string> */
     public function toArray(): array
     {
-        return ['street' => $this->street,'city' => $this->city,'region' => $this->region,'postalCode' => $this->postalCode,'countryCode' => $this->countryCode];
+        return ['street' => $this->street, 'city' => $this->city, 'region' => $this->region, 'postalCode' => $this->postalCode, 'countryCode' => $this->countryCode]
+            + array_filter(['house' => $this->house, 'unit' => $this->unit], static fn (?string $value): bool => null !== $value && '' !== $value);
     }
 
     /** @param array<string, mixed> $a */
@@ -26,6 +27,8 @@ final class AddressData
             $string($a['region'] ?? null),
             $string($a['postalCode'] ?? null),
             $string($a['countryCode'] ?? null),
+            $string($a['house'] ?? null),
+            $string($a['unit'] ?? null),
         );
     }
     public function oneLine(): string

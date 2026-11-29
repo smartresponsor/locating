@@ -2,6 +2,12 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Address semantic reconciliation — components and ranking
+
+- Preserved optional house/unit in canonical AddressData, Location AddressView and Host-facing AddressView, including reverse normalization and existing pipeline serialization. Absent components retain prior five-field shape. Existing public interfaces and constructor callers remain compatible. Nonnumeric suggestion limits now default to 5 instead of accepting numeric prefixes.
+- Preserved score/rankReason from existing ranking algorithm through provider/backend/result and HTTP view; ranking formula and stable ordering unchanged. Unranked results retain previous shape. Explicit rank reasons are similarity, countryBonus and negative lengthPenalty. No provider calls or live Host changes.
+- Added two semantic regressions (including unit '0', normalization, factory round trip and ranking explanation sum). Exact C-volume local catalog 180/180, 862 assertions, 13 changed PHP files linted. Strategy-based parser, master tooling/front controller, full conflict disposition and Host acceptance still open.
+
 ### Expanded component catalog acceptance
 
 - Found seven test families omitted by default PHPUnit configuration (132 tests). Combined discovery initially failed because 14 ReadModel tests retained duplicate Entity FQCNs. Aligned namespaces with their actual paths; retained both sets of tests and added component-unit suite.
