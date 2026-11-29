@@ -59,6 +59,11 @@ final class AddressResult implements AddressReverseResultInterface
         return $this->providerKey;
     }
 
+    public function withGeocode(GeoPoint $point, string $providerKey): self
+    {
+        return new self($this->status, $this->addressData, $this->issues, $point, $providerKey);
+    }
+
     public function componentValue(string $key): ?string
     {
         return $this->addressData?->toComponentMap()[$key] ?? null;
