@@ -2,6 +2,11 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Indexed synchronous batch completion
+
+- Parent 61799dcb73e20223d05904f9cab19fecc91eb24b. Default in-memory batch job store completes empty jobs immediately, rejects negative sizes, bounds progress and rejects terminal re-entry. Canonical createJob messages carry a stable per-job item index (including identical inputs as distinct items). Shared in-memory runtime supports atomic indexed result/progress completion, rejects duplicate/invalid indexes and legacy mixing after indexed completion, preserves result order by index; failed pipeline calls leave item retryable. Legacy backend interfaces and constructors remain supported; indexed atomic semantics apply only when progress/result writers share the new completion-capable store. No exactly-once execution across concurrent processes, durable storage, outbox, tenant authorization or async worker recovery claimed. No external provider or live database calls.
+- Exact isolated regression 229/229 tests, 1107 assertions; PHP lint 5/5, 8/8 sibling pins, 150/150 installed graph and Symfony container lint PASS. No dependency changes. Host 6667da0 still pins 5c33480; successor actual repin required. Historical parity and canonical admission remain separate, CI/Docker deferred.
+
 ### Explicit geocode enrichment and historical executable-surface disposition
 
 - Parent 385492f911b5d7251eadec998fd3e17d18cb5850. Exact historical master composer maps App/ to src; historical public/index.php dispatches fixture responses, not the provider pipeline. Old polling worker instantiates Aggregator with one argument although that source requires four; JobStore::listByStatus uses string addition instead of concatenation; default mock and aggregator fallback synthesize coordinates. This is static source evidence, not execution of the old worker. Do not restore the unsafe worker as a functioning production contract. Canonical batch composition is currently in-memory, not durable cross-process parity.

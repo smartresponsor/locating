@@ -30,7 +30,7 @@ final class LocationAddressBatchService implements LocationAddressBatchServiceIn
         $job = $this->jobStore->create($tenantId, count($itemList));
         $jobId = $job->jobId();
 
-        foreach ($itemList as $item) {
+        foreach (array_values($itemList) as $index => $item) {
             $raw = is_string($item['raw'] ?? null) ? $item['raw'] : '';
             $data = [];
             if (is_array($item['data'] ?? null)) {
@@ -41,6 +41,7 @@ final class LocationAddressBatchService implements LocationAddressBatchServiceIn
                 }
             }
             $this->messageDispatcher->dispatch(new AddressBatchMessage($jobId, [
+                '_batchItemIndex' => $index,
                 'raw' => $raw,
                 'data' => $data,
             ]));

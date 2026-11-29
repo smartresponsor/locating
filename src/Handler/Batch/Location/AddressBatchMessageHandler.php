@@ -12,6 +12,7 @@ use App\Locating\HandlerInterface\Batch\Location\AddressBatchMessageHandlerInter
 use App\Locating\MessageInterface\Batch\Location\AddressBatchMessageInterface;
 use App\Locating\Model\Location\AddressInput;
 use App\Locating\ServiceInterface\Address\Location\AddressPipelineInterface;
+use App\Locating\ServiceInterface\Batch\Location\AddressBatchItemCompletionInterface;
 use App\Locating\ServiceInterface\Batch\Location\AddressBatchJobProgressWriterInterface;
 use App\Locating\ServiceInterface\Batch\Location\AddressBatchResultWriterInterface;
 
@@ -26,6 +27,22 @@ final class AddressBatchMessageHandler implements AddressBatchMessageHandlerInte
 
     public function __invoke(AddressBatchMessageInterface $message): void
     {
+        $payload = $message->payload();
+        if (array_key_exists('_batchItemIndex', $payload)
+            && $this->jobProgressWriter === $this->resultWriter
+            && $this->jobProgressWriter instanceof AddressBatchItemCompletionInterface) {
+            $index = $payload['_batchItemIndex'];
+            if (!is_int($index) || !$this->jobProgressWriter->canProcessItem($message->jobId(), $index)) {
+                return;
+            }
+
+            unset($payload['_batchItemIndex']);
+            $result = $this->pipeline->process(AddressInput::fromArray($payload));
+            $this->jobProgressWriter->completeItem($message->jobId(), $index, $result);
+
+            return;
+        }
+
         if (!$this->jobProgressWriter->markRun($message->jobId())) {
             return;
         }
