@@ -2,6 +2,12 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Selector composition and restored CLI
+
+- Restored LocatorSelector as an independent canonical Symfony service, OpenStreetMapLocator and OpenStreetMapProvider, and nested locating.selector settings for DSNs, retry, circuit breaker, adaptive/negative TTL, cache capacity and metrics window. Fixed authority-less DSN parsing. Use configured Nominatim base/contact, select by healthy provider priority, retain per-provider decorator and cache state; successful breaker calls reset failure count, retry avoids final unnecessary sleep. No implicit fallback when no configured provider is healthy. Current address HTTP composition unchanged.
+- Restored geocode, health and self-test Symfony commands and locator aliases/wrapper. Legacy zero-coordinate sentinel retained but CLI reports failure for zero/fallback-only geocoding, health reports failure if only fallback healthy. Actual OSM client tested against opt-in loopback fixture, no external requests. Fixture regression covers priority, provider-specific cache, retry, breaker persistence, negative cache, house/unit, geocode/health/self-test and fallback failure. Exact graph 150/150, container lint PASS, 194 tests / 969 assertions, 16 PHP lint PASS.
+- Selector compatibility is now exercised independently; historical prometheus() API and full old selector-to-modern-HTTP equivalence not asserted. Existing cache cross-population semantics and zero-coordinate sentinel are legacy limitations. New nested config is not automatic legacy bundle alias migration. Docker deferred, CI not confirmed. Master path-level conflict adjudication remains open; no canonical merge or Host repin in this checkpoint.
+
 ### Master commit-level disposition and CLI/config acceptance
 
 - Reviewed 14 master-only non-merge commits and 11 merges, see docs/locating-master-reconciliation-20261128.md. Classified 1,340 per-commit deltas from the two large structural commits; 32 residuals reviewed, remaining changes structural/header/paired relocation. This does not prove all merge conflicts resolved. One merge-only README edit; other remerge diffs empty.

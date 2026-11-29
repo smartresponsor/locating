@@ -26,7 +26,9 @@ final class RetryLocator implements LocatorInterface
             try {
                 return $fn();
             } catch (\Throwable $e) {
-                usleep(($this->baseMs * (1 << $i) + rand(0, 50)) * 1000);
+                if ($i < $this->retries) {
+                    usleep(($this->baseMs * (1 << $i) + rand(0, 50)) * 1000);
+                }
             }
         }
         if ($e instanceof \Throwable) {

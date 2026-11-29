@@ -11,7 +11,10 @@ final class LocatorDsn
     public array $query;
     public function __construct(public string $dsn)
     {
-        $p = parse_url($dsn);
+        // Historical provider DSNs omit an authority: osm://?priority=100.
+        $p = preg_match('~^([a-z][a-z0-9+.-]*)://(?:\?([^#]*))?$~iD', $dsn, $matches)
+            ? ['scheme' => $matches[1], 'query' => $matches[2] ?? '']
+            : parse_url($dsn);
         if (!$p || !isset($p['scheme'])) {
             throw new \InvalidArgumentException('Invalid DSN: '.$dsn);
         }

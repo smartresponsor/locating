@@ -172,6 +172,9 @@ return static function (ContainerConfigurator $container): void {
 
     $services->set(\App\Locating\Command\Address\LocationNormalizeCommand::class)->tag('console.command');
     $services->set(\App\Locating\Command\Geo\LocationReverseCommand::class)->tag('console.command');
+    $services->set(\App\Locating\Command\Geo\LocationGeocodeCommand::class)->tag('console.command');
+    $services->set(\App\Locating\Command\Geo\LocationHealthCommand::class)->tag('console.command');
+    $services->set(\App\Locating\Command\Geo\LocationSelfTestCommand::class)->tag('console.command');
     $services->set(\App\Locating\Controller\Http\Location\RootController::class)->public()->tag('controller.service_arguments');
     $services->set(\App\Locating\Controller\Http\Location\AddressSuggestController::class)->public()->tag('controller.service_arguments');
     $services->set(\App\Locating\Controller\Http\Location\AddressReverseController::class)->public()->tag('controller.service_arguments');

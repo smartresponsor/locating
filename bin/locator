@@ -11,11 +11,11 @@ require dirname(__DIR__).'/vendor/autoload.php';
 
 $command = $argv[1] ?? 'help';
 if (in_array($command, ['help', '--help', '-h'], true)) {
-    fwrite(STDOUT, "Usage: php bin/locator normalize <raw> | reverse <lat> <lon>\n");
-    fwrite(STDOUT, "Legacy geocode, health and self-test require the retired selector runtime; use the documented canonical services and test suites.\n");
+    fwrite(STDOUT, "Usage: php bin/locator normalize <raw> | reverse <lat> <lon> | geocode <street> <city> <region> <postalCode> <countryCode> | health | self-test\n");
+    fwrite(STDOUT, "Geocode, health and self-test may contact configured providers.\n");
     exit(0);
 }
-if (!in_array($command, ['normalize', 'reverse'], true)) {
+if (!in_array($command, ['normalize', 'reverse', 'geocode', 'health', 'self-test'], true)) {
     fwrite(STDERR, "Unsupported legacy command: ".$command.". Run php bin/locator help.\n");
     exit(2);
 }

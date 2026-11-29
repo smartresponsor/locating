@@ -22,6 +22,21 @@ final class LocatingExtension extends Extension
         $container->setParameter('locating.nominatim_base', $config['nominatim_base']);
         $container->setParameter('locating.nominatim_email', $config['nominatim_email']);
 
+        $selector = $config['selector'];
+        $container->register(\App\Locating\Integration\Provider\Location\Provider\LocatorConfig::class)
+            ->setArguments([
+                $selector['providers'], $selector['retries'], $selector['retry_base_ms'],
+                $selector['cb_threshold'], $selector['cb_cooldown_sec'], $selector['min_ttl'],
+                $selector['base_ttl'], $selector['max_ttl'], $selector['neg_cache_ttl'],
+                $selector['cache_max'], $selector['metrics_window'],
+            ]);
+        $container->register(\App\Locating\Service\Provider\Location\Runtime\Geo\LocatorSelector::class)
+            ->setArguments([
+                new \Symfony\Component\DependencyInjection\Reference(\App\Locating\Integration\Provider\Location\Provider\LocatorConfig::class),
+                '%locating.nominatim_base%', '%locating.nominatim_email%',
+            ])
+            ->setPublic(true);
+
         $container
             ->register(LocationDistanceService::class)
             ->setAutowired(true)

@@ -32,6 +32,10 @@ Eleven master merge commits were checked using remerge diffs: ten empty, one REA
 - Exact local catalog after CLI and reverse-client binding fixes: 190 tests / 936 assertions; container lint PASS; no live provider calls. Previous exact Composer graph 150/150 and browser behavioral 3/3. 
 - No automatic ours/theirs conflict resolution, no master update, no Ubuntu or Host repin yet.
 
+## Selector successor disposition
+
+The subsequent candidate restores the independent selector, OSM provider, typed nested locating.selector configuration and CLI geocode/health/self-test. Local fixtures and actual loopback HTTP prove provider priority, retry, breaker persistence, isolated caches, negative cache and CLI results. 194 tests / 969 assertions, exact graph 150/150, container lint PASS. Historical configuration is deliberately not mapped silently to the current HTTP composition; existing routes remain unchanged. Historical prometheus() method is not restored in this checkpoint; existing canonical metrics endpoint remains. Legacy zero-point sentinel and bidirectional cache behavior require separate disposition before claims of full equivalence.
+
 ## Remaining gate
 
-Resolve legacy selector functionality and configuration disposition with actual dependency and behavior tests, then adjudicate remaining merge-tree paths against the reviewed candidate. Preserve both parent histories through a reviewed merge. Do not reintroduce legacy architecture or claim Host admission before Host-specific acceptance.
+Adjudicate remaining merge-tree paths against the reviewed candidate, explicitly including residual selector semantics. Preserve both parent histories through a reviewed merge. Do not reintroduce legacy architecture or claim Host admission before Host-specific acceptance.

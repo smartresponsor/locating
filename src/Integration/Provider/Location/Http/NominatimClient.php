@@ -52,7 +52,7 @@ final class NominatimClient
         $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);
 
-        return false !== $result && $code >= 200 && $code < 500;
+        return false !== $result && $code >= 200 && $code < 300;
     }
 
     /** @return array<mixed> */

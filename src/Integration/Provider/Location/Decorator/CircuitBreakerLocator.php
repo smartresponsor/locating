@@ -36,7 +36,9 @@ final class CircuitBreakerLocator implements LocatorInterface
     {
         $this->guard();
         try {
-            return $fn();
+            $result = $fn();
+            $this->fails = 0;
+            return $result;
         } catch (\Throwable $e) {
             ++$this->fails;
             if ($this->fails >= $this->threshold) {
