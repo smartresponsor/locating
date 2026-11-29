@@ -13,8 +13,14 @@ final class PublicIndexSmokeTest extends TestCase
 {
     public function testPublicIndexReturnsJsonContract(): void
     {
-        $command = sprintf('%s %s', escapeshellarg(PHP_BINARY), escapeshellarg(__DIR__ . '/../../../public/index.php'));
-        $output = shell_exec($command);
+        $previous = getenv('APP_SECRET');
+        putenv('APP_SECRET='.bin2hex(random_bytes(32)));
+        try {
+            $command = sprintf('%s %s', escapeshellarg(PHP_BINARY), escapeshellarg(__DIR__ . '/../../../public/index.php'));
+            $output = shell_exec($command);
+        } finally {
+            putenv($previous === false ? 'APP_SECRET' : 'APP_SECRET='.$previous);
+        }
 
         self::assertIsString($output);
 

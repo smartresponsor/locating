@@ -33,6 +33,10 @@ final class AddressReverseController implements AddressReverseControllerInterfac
             return new JsonResponse(['error' => 'lat and lon query parameters are required'], JsonResponse::HTTP_BAD_REQUEST);
         }
 
+        if (!is_numeric($latRaw) || !is_numeric($lonRaw)) {
+            return new JsonResponse(['error' => 'lat/lon must be numeric'], JsonResponse::HTTP_BAD_REQUEST);
+        }
+
         $latitude = (float) $latRaw;
         $longitude = (float) $lonRaw;
 

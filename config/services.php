@@ -170,6 +170,7 @@ return static function (ContainerConfigurator $container): void {
             ->autowire()
             ->autoconfigure();
 
+    $services->set(\App\Locating\Controller\Http\Location\RootController::class)->public()->tag('controller.service_arguments');
     $services->set(\App\Locating\Controller\Http\Location\AddressSuggestController::class)->public()->tag('controller.service_arguments');
     $services->set(\App\Locating\Controller\Http\Location\AddressReverseController::class)->public()->tag('controller.service_arguments');
     $services->set(\App\Locating\Controller\Http\Location\StatusController::class)->public()->tag('controller.service_arguments');
@@ -426,7 +427,8 @@ return static function (ContainerConfigurator $container): void {
     $services->set(AddressQuotaGuard::class);
     $services->set(LocationQuotaGuardBackend::class);
     $services->set(LocationQuotaGuard::class);
-    $services->set(AddressParser::class);
+    $services->set(AddressParser::class)
+        ->arg('$strategies', \Symfony\Component\DependencyInjection\Loader\Configurator\tagged_iterator('locating.address_parser.country_strategy'));
     $services->set(AddressNormalizer::class);
     $services->set(AddressValidator::class);
 

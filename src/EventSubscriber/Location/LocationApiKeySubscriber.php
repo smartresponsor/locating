@@ -20,7 +20,7 @@ final class LocationApiKeySubscriber implements EventSubscriberInterface
     {
         $request = $event->getRequest();
         $path = $request->getPathInfo();
-        if (!str_starts_with($path, '/location/')) {
+        if (!str_starts_with($path, '/location/') && !str_starts_with($path, '/locator/')) {
             return;
         }
 

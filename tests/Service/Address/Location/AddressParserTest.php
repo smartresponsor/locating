@@ -43,4 +43,28 @@ final class AddressParserTest extends TestCase
         self::assertSame('75201', $address->postalCode());
         self::assertSame('US', $address->countryCode());
     }
+
+    public function testCountryStrategyTakesPrecedenceAndFallbackPreservesPositions(): void
+    {
+        $strategy = new class implements \App\Locating\ServiceInterface\Address\Location\AddressParserCountryStrategyInterface {
+            public function supportCountryCode(?string $countryCode): bool
+            {
+                return 'US' === $countryCode;
+            }
+
+            public function parse(\App\Locating\ModelInterface\Location\AddressInputInterface $input): \App\Locating\ModelInterface\Location\AddressViewInterface
+            {
+                return new \App\Locating\Model\Location\AddressView('Strategy', 'Houston', 'TX', '', 'US', '12', '0');
+            }
+        };
+        $parser = new AddressParser([$strategy]);
+        $result = $parser->parse(new AddressInput('ignored', ['countryCode' => ' us ']));
+        self::assertSame('Strategy', $result->street());
+        self::assertSame('0', $result->toArray()['unit']);
+        $fallback = $parser->parse(new AddressInput("Main\tToronto\t\tM5H\tca"));
+        self::assertSame('Toronto', $fallback->city());
+        self::assertSame('', $fallback->region());
+        self::assertSame('M5H', $fallback->postalCode());
+        self::assertSame('CA', $fallback->countryCode());
+    }
 }

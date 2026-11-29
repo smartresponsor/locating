@@ -2,6 +2,13 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Country strategy and real standalone HTTP entry
+
+- Restored typed country strategy extension contract and Symfony tagged iterator (locating.address_parser.country_strategy). First matching strategy wins; existing structured-data fallback and comma parsing retained; tabs supported without dropping empty positional components. No old namespaces or untyped method dispatch restored.
+- Replaced sketch-only public/index.php with actual Symfony Kernel request handling, default prod/debug off. Root health payload kept compatible with existing candidate; legacy /locator/status, /locator/address/suggest and /locator/address/reverse use canonical controllers and the same optional API-key gate. Nonnumeric coordinates rejected before provider calls. No new Host routing.
+- Historical master fake verified addresses are NOT production behavior. Preserved original fixture responses in tests/Locator/Fixture/http-router.php, explicitly gated to opt-in loopback CLI server outside public root. Separate real HTTP smoke proves 200/400/401/404; golden fixture runner test remains separately covered. No external providers or deployment.
+- Exact C-volume local + smoke catalog: 184 tests / 914 assertions, 13 PHP files linted, container lint PASS. Prior root payload retained without master-only time field. Legacy deployment tooling and browser/CI disposition remain pending.
+
 ### Address semantic reconciliation — components and ranking
 
 - Preserved optional house/unit in canonical AddressData, Location AddressView and Host-facing AddressView, including reverse normalization and existing pipeline serialization. Absent components retain prior five-field shape. Existing public interfaces and constructor callers remain compatible. Nonnumeric suggestion limits now default to 5 instead of accepting numeric prefixes.
