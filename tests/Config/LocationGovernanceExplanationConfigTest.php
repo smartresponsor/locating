@@ -14,6 +14,7 @@ final class LocationGovernanceExplanationConfigTest extends TestCase
 
         self::assertIsString($route);
         self::assertStringContainsString('/location/governance/explanations', $route);
-        self::assertStringContainsString('App\Locating\\Service\\Http\\Location\\LocationGovernanceExplanationHttpService', $route);
+        $bindings = (string) file_get_contents(__DIR__.'/../../config/routes/locator_reverse.php');
+        self::assertStringContainsString('GovernanceExplanationController::class', $bindings);
     }
 }

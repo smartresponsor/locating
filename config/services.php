@@ -170,6 +170,21 @@ return static function (ContainerConfigurator $container): void {
             ->autowire()
             ->autoconfigure();
 
+    $services->set(\App\Locating\Controller\Http\Location\AddressSuggestController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\AddressReverseController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\StatusController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\MetricsController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\GovernanceController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\GovernanceAcknowledgementController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\GovernanceAuditController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\GovernanceExecutionController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\GovernanceExplanationController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\GovernanceMetricsController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\GovernanceRecommendationController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\Controller\Http\Location\GovernanceRemediationPlanController::class)->public()->tag('controller.service_arguments');
+    $services->set(\App\Locating\EventSubscriber\Location\LocationApiKeySubscriber::class)
+        ->tag('kernel.event_subscriber');
+
     $services->alias(AddressSuggestBackendInterface::class, AddressSuggestBackend::class);
     $services->alias(AddressReverseHttpBackendInterface::class, AddressReverseHttpBackend::class);
     $services->alias(LocationMetricBackendInterface::class, LocationMetricBackend::class);

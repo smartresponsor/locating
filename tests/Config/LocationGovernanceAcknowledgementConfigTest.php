@@ -13,6 +13,7 @@ final class LocationGovernanceAcknowledgementConfigTest extends TestCase
         $contents = file_get_contents(__DIR__.'/../../config/routes/location_governance_acknowledgements.yaml');
         self::assertIsString($contents);
         self::assertStringContainsString('/location/governance/acknowledgements', $contents);
-        self::assertStringContainsString('LocationGovernanceAcknowledgementHttpService', $contents);
+        $bindings = (string) file_get_contents(__DIR__.'/../../config/routes/locator_reverse.php');
+        self::assertStringContainsString('GovernanceAcknowledgementController::class', $bindings);
     }
 }

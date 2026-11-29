@@ -13,6 +13,7 @@ final class LocationGovernanceRemediationPlanConfigTest extends TestCase
         $contents = file_get_contents(__DIR__.'/../../config/routes/location_governance_remediation_plans.yaml');
         self::assertIsString($contents);
         self::assertStringContainsString('/location/governance/remediation-plans', $contents);
-        self::assertStringContainsString('LocationGovernanceRemediationPlanHttpService', $contents);
+        $bindings = (string) file_get_contents(__DIR__.'/../../config/routes/locator_reverse.php');
+        self::assertStringContainsString('GovernanceRemediationPlanController::class', $bindings);
     }
 }

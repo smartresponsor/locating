@@ -13,6 +13,7 @@ final class LocationGovernanceAuditConfigTest extends TestCase
         $contents = file_get_contents(__DIR__.'/../../config/routes/location_governance_audit.yaml');
         self::assertIsString($contents);
         self::assertStringContainsString('/location/governance/audit', $contents);
-        self::assertStringContainsString('LocationGovernanceAuditHttpService', $contents);
+        $bindings = (string) file_get_contents(__DIR__.'/../../config/routes/locator_reverse.php');
+        self::assertStringContainsString('GovernanceAuditController::class', $bindings);
     }
 }

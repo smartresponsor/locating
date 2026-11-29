@@ -14,7 +14,8 @@ final class LocationGovernanceConfigTest extends TestCase
         $services = (string) file_get_contents(__DIR__.'/../../config/services.php');
 
         self::assertStringContainsString('/location/governance', $routes);
-        self::assertStringContainsString('LocationGovernanceHttpService', $routes);
+        $bindings = (string) file_get_contents(__DIR__.'/../../config/routes/locator_reverse.php');
+        self::assertStringContainsString('GovernanceController::class', $bindings);
         self::assertStringContainsString('LocationProviderGovernanceReportServiceInterface::class', $services);
         self::assertStringContainsString('LocationProviderGovernanceReportService::class', $services);
     }
