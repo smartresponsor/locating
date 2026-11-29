@@ -170,6 +170,8 @@ return static function (ContainerConfigurator $container): void {
             ->autowire()
             ->autoconfigure();
 
+    $services->set(\App\Locating\Command\Address\LocationNormalizeCommand::class)->tag('console.command');
+    $services->set(\App\Locating\Command\Geo\LocationReverseCommand::class)->tag('console.command');
     $services->set(\App\Locating\Controller\Http\Location\RootController::class)->public()->tag('controller.service_arguments');
     $services->set(\App\Locating\Controller\Http\Location\AddressSuggestController::class)->public()->tag('controller.service_arguments');
     $services->set(\App\Locating\Controller\Http\Location\AddressReverseController::class)->public()->tag('controller.service_arguments');
@@ -266,7 +268,9 @@ return static function (ContainerConfigurator $container): void {
             service(AddressSuggestBackendInterface::class),
         ]);
 
-    $services->set(NominatimReverseHttpClient::class);
+    $services->set(NominatimReverseHttpClient::class)
+        ->arg('$baseUrl', '%locating.nominatim_base%')
+        ->arg('$email', '%locating.nominatim_email%');
 
     $services->set(AddressReverseHttpBackend::class)
         ->args([

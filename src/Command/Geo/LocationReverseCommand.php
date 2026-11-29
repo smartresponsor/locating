@@ -16,7 +16,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-#[AsCommand(name: 'location:reverse', description: 'Reverse-geocode a point into the canonical location payload.')]
+#[AsCommand(name: 'location:reverse', description: 'Reverse-geocode a point into the canonical location payload.', aliases: ['locator:reverse'])]
 final class LocationReverseCommand extends Command
 {
     public function __construct(private readonly LocationAddressReverseServiceInterface $addressReverseService)
@@ -40,6 +40,9 @@ final class LocationReverseCommand extends Command
         }
         $latitude = (float) $latitudeValue;
         $longitude = (float) $longitudeValue;
+        if (!is_finite($latitude) || !is_finite($longitude) || $latitude < -90.0 || $latitude > 90.0 || $longitude < -180.0 || $longitude > 180.0) {
+            throw new \InvalidArgumentException('Latitude and longitude are out of bounds.');
+        }
         $reverseView = $this->addressReverseService->reverse($latitude, $longitude);
 
         $output->writeln(json_encode($reverseView->toArray(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));

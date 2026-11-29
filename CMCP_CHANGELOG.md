@@ -2,6 +2,12 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Master commit-level disposition and CLI/config acceptance
+
+- Reviewed 14 master-only non-merge commits and 11 merges, see docs/locating-master-reconciliation-20261128.md. Classified 1,340 per-commit deltas from the two large structural commits; 32 residuals reviewed, remaining changes structural/header/paired relocation. This does not prove all merge conflicts resolved. One merge-only README edit; other remerge diffs empty.
+- Registered canonical Symfony normalize/reverse commands, old locator: aliases, bounds validation and bin/locator wrapper. Retired selector-only CLI geocode/health/self-test fail explicitly; historical code remains in Git. Bound NominatimReverseHttpClient to existing extension endpoint/email configuration. 190 tests / 936 assertions and container lint PASS; no live providers.
+- Remaining functional gate: old selector configuration and decorator composition from ef64bd0 / 2207b53; do not assert equivalent current source order or reintroduce obsolete namespaces. Docker deferred. No canonical merge or Host repin yet.
+
 ### Canonical compatibility and merge preflight
 
 - Docker build/runtime deferred by owner; no container deployment. Reviewed remaining master-only retry/retention/metric and Host-facing contracts. Existing RetryPolicy and retention abstractions retained; restored mixed metric count as max(latency samples, counter samples), preserving actual latency denominator. Host-facing AddressPipeline now delegates parsing to canonical strategy-aware parser without changing public input/result contracts or validation status policy. Legacy suggest/reverse HTTP services now share numeric validation behavior with controllers. Four regression tests; exact installed graph 150/150, container lint, 188/188 tests / 926 assertions PASS.

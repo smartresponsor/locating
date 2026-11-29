@@ -17,7 +17,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
-#[AsCommand(name: 'location:normalize', description: 'Normalize a raw address into the canonical location payload.')]
+#[AsCommand(name: 'location:normalize', description: 'Normalize a raw address into the canonical location payload.', aliases: ['locator:normalize'])]
 final class LocationNormalizeCommand extends Command
 {
     public function __construct(private readonly AddressPipelineInterface $addressPipeline)
