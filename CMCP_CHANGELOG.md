@@ -2,6 +2,13 @@
 
 ## 2026-11-28 — Canonical reconciliation checkpoint
 
+### Local tooling and browser acceptance
+
+- Replaced the vacuous Playwright check with three real Chromium/HTTP tests (root rendering, canonical/legacy safe request parity, governance denial and missing route). Exact locked version 1.63.0 unavailable in npm offline cache; copied 187 existing local package files from matching installed versions into isolated C stage with SHA-256 source/destination checks. Browser behavior 3/3 PASS, no external provider calls. This is not fresh tarball integrity verification.
+- Preserved master-only historical hardening reports and address contract sample fixture. Existing Composer cs/stan/test scripts supersede old hard-coded namespace-specific wrappers; unpinned chrome-devtools-mcp@latest and old Panther no-sandbox launcher not restored.
+- Restored dev-only PHP 8.4 Docker envelope under deploy/docker with explicit dedicated prepared Linux contour, read-only mount, owner UID/GID, loopback port, required secret/key and no automatic dependency updates. Added tools/verify-locked-paths.php (source pins and optional installed metadata/path target checks). Exact Windows stage 8/8 path pins and 150/150 installed graph PASS; strict Composer validation and root tooling audit zero warnings; compose and CI YAML parse PASS. Lock SHA256 unchanged b2e39829bc0fff4c49e44e5c3623c6a185a7f9a1dab575ba15f666dbb28d33c3.
+- Expanded CI test suite declaration to include restored local component/config/security coverage. Fresh GitHub runner still needs authorized provisioning of the exact sibling commits; no new credentials or persistent trust introduced. Docker build/run not executed (Docker CLI unavailable on Windows). No claim of production admission, CI pass, or completed master conflict reconciliation.
+
 ### Country strategy and real standalone HTTP entry
 
 - Restored typed country strategy extension contract and Symfony tagged iterator (locating.address_parser.country_strategy). First matching strategy wins; existing structured-data fallback and comma parsing retained; tabs supported without dropping empty positional components. No old namespaces or untyped method dispatch restored.

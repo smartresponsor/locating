@@ -90,8 +90,13 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
-      - name: Run PHPUnit (locator-unit)
-        run: php vendor/bin/phpunit -c phpunit.xml.dist --testsuite locator-unit
+      - name: Run PHPUnit (local component catalog)
+        env:
+          APP_ENV: test
+          APP_DEBUG: '0'
+          LOCATOR_REDIS_DSN: redis://127.0.0.1:1
+          NOMINATIM_BASE_URL: http://127.0.0.1:1
+        run: php vendor/bin/phpunit -c phpunit.xml.dist --testsuite locator-unit,locator-contract,component-unit,config,security
 
   stan:
     runs-on: ubuntu-latest
