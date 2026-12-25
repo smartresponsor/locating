@@ -21,9 +21,9 @@ final class AddressCanonicalizerService implements AddressCanonicalizerInterface
         $out = [
             'street' => self::norm($string($raw['street'] ?? null)),
             'city' => self::title($string($raw['city'] ?? null)),
-            'state' => strtoupper($string($raw['state'] ?? null)),
+            'state' => strtoupper(trim($string($raw['state'] ?? null))),
             'postal' => is_string($postal) ? $postal : '',
-            'country' => strtoupper($string($raw['country'] ?? null)),
+            'country' => strtoupper(trim($string($raw['country'] ?? null))),
             'locale' => $locale,
         ];
 
@@ -40,7 +40,7 @@ final class AddressCanonicalizerService implements AddressCanonicalizerInterface
 
     private static function title(string $v): string
     {
-        $v = strtolower($v);
+        $v = strtolower(trim($v));
 
         $titled = preg_replace_callback('/\b([a-z])/', static fn (array $match): string => strtoupper($match[1]), $v);
 
